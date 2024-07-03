@@ -11,8 +11,7 @@ title: "TheNessLab : Bold's carbenicillin plates"
 <div id="breadcrumb-section">
 
 1.  [TheNessLab](home)
-2.  [The Ness Lab Wiki](The-Ness-Lab-Wiki_11436042)
-3.  [Chlamydomonas information and
+2.  [Chlamydomonas information and
     protocols](Chlamydomonas-information-and-protocols_11436157)
 
 </div>
