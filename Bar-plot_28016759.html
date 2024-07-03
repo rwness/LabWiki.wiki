@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>TheNessLab : Bar plot</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">TheNessLab</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="The-Ness-Lab-Wiki_11436042.html">The Ness Lab Wiki</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="Coding-tips-and-tutorials_11436186.html">Coding tips and tutorials</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="28016741.html">Making figures: ggplot examples</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            TheNessLab : Bar plot
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+    
+        
+    
+        
+        
+            Created by <span class='author'> Ahmed Raza Hasan</span> on Jul 04, 2018
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p>Here, I'll be making a bar plot with bootstrapped confidence intervals.</p><p>The dataset (`/scratch/research/projects/genomewide_recombination/data/correlates/all_correlates_cis.csv`) looks like this:</p><pre><code>&quot;&quot;,&quot;p.value&quot;,&quot;estimate&quot;,&quot;conf.low&quot;,&quot;conf.high&quot;,&quot;correlate&quot;,&quot;rho&quot;,&quot;total_count&quot;
+&quot;1&quot;,6.92288327379856e-195,0.00570333679801353,0.00540730373583787,0.00599936986018918,&quot;upstream&quot;,0.00570690093733234,2050594
+&quot;2&quot;,2.95601912059888e-269,0.00536611200652104,0.00515213061813458,0.0055800933949075,&quot;both&quot;,0.00543925875008304,5497388
+&quot;3&quot;,7.06562669521312e-246,0.00525739478798351,0.00503076683335003,0.00548402274261699,&quot;downstream&quot;,0.00538416535442113,2041026
+&quot;4&quot;,0,0.00483644031056368,0.00479782597127492,0.00487505464985244,&quot;CDS&quot;,0.00483843365189866,38681267
+&quot;7&quot;,0,0.00420911266977731,0.00417811798807778,0.00424010735147685,&quot;intronic&quot;,0.00421139580131447,36575756
+&quot;8&quot;,3.67251206016631e-147,0.00387451816172604,0.00362785716499298,0.0041211791584591,&quot;intergenic&quot;,0.00389249775707112,5908272
+&quot;9&quot;,0,0.00375568986391992,0.00366866152355848,0.00384271820428136,&quot;utr3&quot;,0.00372154025862828,14272615
+&quot;10&quot;,0,0.00345589018913649,0.00334652323732789,0.00356525714094509,&quot;utr5&quot;,0.00349780994644219,4162588</code></pre><p><br/></p><p>Before we get to plotting, let's identify what features will be used for the different components of the plot.</p><ul><li>`correlate` will be on the x axis</li><li>`rho` will be on the y axis</li><li>`conf.low` and `conf.high` determine the error bar</li></ul><p>Let's load in our dataset, as well as some requisite packages:</p><pre><code>library(readr)
+
+d &lt;- read_csv('data/correlates/all_correlates_cis.csv')<br/><br/>head(d)</code></pre><p><br/></p><p>And now we can get to creating a basic plot.</p><p>Let's first define the basic properties of the plot as an object called <code>p</code>. We can add further layers to this as we go along.</p><pre><code>library(ggplot2)
+
+p &lt;- ggplot(d, aes(x = correlate, y = rho))
+
+p</code></pre><p>You'll notice that this returns an empty plot -- this is because even though we've defined our x and y aesthetics, we still have yet to tell R how exactly to plot the data.</p><p>Since we want to make a bar plot, let's add <code>geom_bar()</code> to our plot with the <code>+</code> operator:</p><pre><code>p + geom_bar(stat = 'identity')</code></pre><p>Note that this is equivalent to</p><pre><code>ggplot(d, aes(x = correlate, y = rho)) +
+    geom_bar(stat = 'identity')</code></pre><p>The only difference is that we've saved the base <code>ggplot</code> command to <code>p</code>.</p><p>Additionally, the <code>stat = 'identity'</code> argument tells R that we want the bar heights to be our <code>rho</code> values for each correlate.</p><p>We now have a plot!</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" draggable="false" height="250" src="attachments/28016759/28016749.png" data-image-src="attachments/28016759/28016749.png" data-unresolved-comment-count="0" data-linked-resource-id="28016749" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Screen Shot 2018-07-04 at 5.23.14 PM.png" data-base-url="https://wiki.utm.utoronto.ca" data-linked-resource-content-type="image/png" data-linked-resource-container-id="28016759" data-linked-resource-container-version="1" alt=""></span></p><p>...but it's not the best looking plot in the world. Let's clean it up a bit. This can be done by providing some custom settings to <code style="letter-spacing: 0.0px;">theme()</code> and tacking that onto our chain of <code style="letter-spacing: 0.0px;">ggplot</code> commands.</p><pre><code>p +
+geom_bar(stat = 'identity') +
+theme_bw() + # black and white theme
+theme(axis.title = element_text(family = 'Helvetica', size = 16),
+      axis.text.x = element_text(family = 'Helvetica', size = 16),
+      axis.text.y = element_text(family = 'Helvetica', size = 14))</code></pre><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" draggable="false" height="250" src="attachments/28016759/28016750.png" data-image-src="attachments/28016759/28016750.png" data-unresolved-comment-count="0" data-linked-resource-id="28016750" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Screen Shot 2018-07-04 at 5.29.30 PM.png" data-base-url="https://wiki.utm.utoronto.ca" data-linked-resource-content-type="image/png" data-linked-resource-container-id="28016759" data-linked-resource-container-version="1" alt=""></span></p><p>This is a bit better, but our x axis labels are crowding on top of each other! Let's modify that text element to make things a bit more readable. In this instance, we could place the x-axis labels at an angle.</p><pre><code>p +
+geom_bar(stat = 'identity') +
+theme_bw() +
+theme(axis.title = element_text(family = 'Helvetica', size = 16),
+      axis.text.x = element_text(family = 'Helvetica', size = 16, angle = 45, hjust = 1),
+      axis.text.y = element_text(family = 'Helvetica', size = 14))</code></pre><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" draggable="false" height="250" src="attachments/28016759/28016751.png" data-image-src="attachments/28016759/28016751.png" data-unresolved-comment-count="0" data-linked-resource-id="28016751" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Screen Shot 2018-07-04 at 5.31.42 PM.png" data-base-url="https://wiki.utm.utoronto.ca" data-linked-resource-content-type="image/png" data-linked-resource-container-id="28016759" data-linked-resource-container-version="1" alt=""></span></p><p>That's better!</p><p>A few more changes we might want to make:</p><ul><li>The 'correlate' label under the x-axis isn't super useful - might as well nuke it entirely.</li><li>It'd be nice if our y-axis label was a bit more descriptive, and also used the Greek symbol for rho.</li><li>Some people are a big fan of the gridlines in the back - myself not so much, especially in the case of bar plots. Perhaps we could get rid of those.</li><li>The axis ticks on the x-axis are pretty pointless. Let's get rid of those as well.</li></ul><pre><code>p + 
+geom_bar(stat = 'identity') +
+theme_bw() +
+theme(axis.title = element_text(family = 'Helvetica', size = 16),
+      axis.text.x = element_text(family = 'Helvetica', size = 16, angle = 45, hjust = 1),
+      axis.text.y = element_text(family = 'Helvetica', size = 14),
+      axis.line = element_line(colour = 'black', linetype = 'solid'),
+      panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
+      axis.ticks.x = element_blank()) +
+xlab('') +
+ylab(expression(paste('mean ', rho, 'LD')))</code></pre><p><br/></p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" draggable="false" height="250" src="attachments/28016759/28016752.png" data-image-src="attachments/28016759/28016752.png" data-unresolved-comment-count="0" data-linked-resource-id="28016752" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Screen Shot 2018-07-04 at 5.45.16 PM.png" data-base-url="https://wiki.utm.utoronto.ca" data-linked-resource-content-type="image/png" data-linked-resource-container-id="28016759" data-linked-resource-container-version="1" alt=""></span></p><p>Notice that in <code>ylab()</code>, we've used the <code>expression</code> function alongside <code>paste</code> to put together our new label. <code>expression</code> takes in the names of symbols such as <code>rho</code> as input, and also passes strings (such as <code>'mean'</code> in this instance) through unchanged, which means <code>expression(paste())</code> together is a very handy way to create those fancier axis labels.</p><p>Some more additions we could make:</p><ul><li>Black bars make for a boring plot - let's add some colors to the plot as well.</li><li>Still need to add the error bars!</li><li>Perhaps we could reorder the x-axis labels to match the actual structure of a gene - would make more sense, wouldn't you think?<br/><br/></li></ul><p>We can add a uniform colour to the plot within <code>geom_bar</code>, like so:</p><pre><code>p + 
+geom_bar(stat = 'identity', fill = 'dodger blue', color = 'black') +
+theme_bw() +
+theme(axis.title = element_text(family = 'Helvetica', size = 16),
+      axis.text.x = element_text(family = 'Helvetica', size = 16, angle = 45, hjust = 1),
+      axis.text.y = element_text(family = 'Helvetica', size = 14),
+      axis.line = element_line(colour = 'black', linetype = 'solid'),
+      panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
+      axis.ticks.x = element_blank()) +
+xlab('') +
+ylab(expression(paste('mean ', rho, 'LD')))</code></pre><p><br/></p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" draggable="false" height="250" src="attachments/28016759/28016753.png" data-image-src="attachments/28016759/28016753.png" data-unresolved-comment-count="0" data-linked-resource-id="28016753" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Screen Shot 2018-07-04 at 5.54.54 PM.png" data-base-url="https://wiki.utm.utoronto.ca" data-linked-resource-content-type="image/png" data-linked-resource-container-id="28016759" data-linked-resource-container-version="1" alt=""></span></p><p>We could also reorder the x-axis labels manually:</p><pre><code>p + 
+geom_bar(stat = 'identity', color = 'black', fill = 'dodger blue') +
+theme_bw() +
+theme(axis.title = element_text(family = 'Helvetica', size = 16),
+      axis.text.x = element_text(family = 'Helvetica', size = 16, angle = 45, hjust = 1),
+      axis.text.y = element_text(family = 'Helvetica', size = 14),
+      axis.line = element_line(colour = 'black', linetype = 'solid'),
+      panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
+      axis.ticks.x = element_blank()) +
+xlab('') +
+ylab(expression(paste('mean ', rho, 'LD'))) +
+scale_x_discrete(labels = c('utr3' = &quot;3' UTR&quot;, 'utr5' = &quot;5' UTR&quot;),
+                 limits = c('intergenic', 'upstream', 'utr5', 'CDS', 'intronic', 'utr3', 'downstream', 'both')) +</code></pre><p>Notice that <code style="letter-spacing: 0.0px;">scale_x_discrete</code> also allows us to rename features on top of determining their order.</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" draggable="false" height="250" src="attachments/28016759/28016754.png" data-image-src="attachments/28016759/28016754.png" data-unresolved-comment-count="0" data-linked-resource-id="28016754" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Screen Shot 2018-07-04 at 5.55.37 PM.png" data-base-url="https://wiki.utm.utoronto.ca" data-linked-resource-content-type="image/png" data-linked-resource-container-id="28016759" data-linked-resource-container-version="1" alt=""></span></p><p>Let's now add our error bars:</p><pre><code>p + 
+geom_bar(stat = 'identity', color = 'black', fill = 'dodger blue') +
+theme_bw() +
+theme(axis.title = element_text(family = 'Helvetica', size = 16),
+      axis.text.x = element_text(family = 'Helvetica', size = 16, angle = 45, hjust = 1),
+      axis.text.y = element_text(family = 'Helvetica', size = 14),
+      axis.line = element_line(colour = 'black', linetype = 'solid'),
+      panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
+      axis.ticks.x = element_blank()) +
+scale_x_discrete(labels = c('utr3' = &quot;3' UTR&quot;, 'utr5' = &quot;5' UTR&quot;),
+                 limits = c('intergenic', 'upstream', 'utr5', 'CDS', 'intronic', 'utr3', 'downstream', 'both')) +
+xlab('') +
+ylab(expression(paste('mean ', rho, 'LD'))) +
+geom_errorbar(aes(x = correlate, ymin = conf.low, ymax = conf.high), width = 0.2, color = 'black')</code></pre><p><br/></p><p>Here, we define the aesthetics of <code>geom_errorbar</code> similarly to how we did with our basic <code>ggplot</code> command. This time, however, we have <code>ymin</code> and <code>ymax</code> thrown into the mix as well.</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" draggable="false" height="250" src="attachments/28016759/28016757.png" data-image-src="attachments/28016759/28016757.png" data-unresolved-comment-count="0" data-linked-resource-id="28016757" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Screen Shot 2018-07-04 at 6.01.19 PM.png" data-base-url="https://wiki.utm.utoronto.ca" data-linked-resource-content-type="image/png" data-linked-resource-container-id="28016759" data-linked-resource-container-version="1" alt=""></span></p><p>Finally, let's get rid of the bounds at the top and right side of the plot, so that we're left with just the axes. To do this, we'll actually have to get rid of <code>theme_bw</code>, which forces those - instead, now that we're more familiar with modifying <code>theme()</code> itself, we can just get to changing whatever else we need to in order to have that black-and-white look anyways.</p><pre><code>p + 
+geom_bar(stat = 'identity', color = 'black', fill = 'dodger blue') +
+theme(axis.title = element_text(family = 'Helvetica', size = 16),
+      axis.text.x = element_text(family = 'Helvetica', size = 16, angle = 45, hjust = 1),
+      axis.text.y = element_text(family = 'Helvetica', size = 14),
+      axis.line = element_line(colour = 'black', linetype = 'solid'),
+      panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
+      axis.ticks.x = element_blank()) +
+scale_x_discrete(labels = c('utr3' = &quot;3' UTR&quot;, 'utr5' = &quot;5' UTR&quot;),
+                 limits = c('intergenic', 'upstream', 'utr5', 'CDS', 'intronic', 'utr3', 'downstream', 'both')) +
+xlab('') +
+ylab(expression(paste('mean ', rho, 'LD'))) +
+geom_errorbar(aes(x = correlate, ymin = conf.low, ymax = conf.high), width = 0.2, color = 'black')</code></pre><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" draggable="false" height="250" src="attachments/28016759/28016756.png" data-image-src="attachments/28016759/28016756.png" data-unresolved-comment-count="0" data-linked-resource-id="28016756" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Screen Shot 2018-07-04 at 6.00.41 PM.png" data-base-url="https://wiki.utm.utoronto.ca" data-linked-resource-content-type="image/png" data-linked-resource-container-id="28016759" data-linked-resource-container-version="1" alt=""></span></p><p>Now that we've removed <code>theme_bw</code>, we have that annoying grey background again. Luckily for us, it can be removed by modifying the <code>panel.background</code> element (i.e. setting it to <code>element_blank()</code>):</p><pre><code>p + 
+geom_bar(stat = 'identity', color = 'black', fill = 'dodger blue') +
+theme(axis.title = element_text(family = 'Helvetica', size = 16),
+      axis.text.x = element_text(family = 'Helvetica', size = 16, angle = 45, hjust = 1),
+      axis.text.y = element_text(family = 'Helvetica', size = 14),
+      axis.line = element_line(colour = 'black', linetype = 'solid'),
+      panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
+      axis.ticks.x = element_blank(),
+      panel.background = element_blank()) +
+scale_x_discrete(labels = c('utr3' = &quot;3' UTR&quot;, 'utr5' = &quot;5' UTR&quot;),
+                 limits = c('intergenic', 'upstream', 'utr5', 'CDS', 'intronic', 'utr3', 'downstream', 'both')) +
+xlab('') +
+ylab(expression(paste('mean ', rho, 'LD'))) +
+geom_errorbar(aes(x = correlate, ymin = conf.low, ymax = conf.high), width = 0.2, color = 'black')</code></pre><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" draggable="false" height="250" src="attachments/28016759/28016755.png" data-image-src="attachments/28016759/28016755.png" data-unresolved-comment-count="0" data-linked-resource-id="28016755" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Screen Shot 2018-07-04 at 6.00.09 PM.png" data-base-url="https://wiki.utm.utoronto.ca" data-linked-resource-content-type="image/png" data-linked-resource-container-id="28016759" data-linked-resource-container-version="1" alt=""></span></p><p>You get the idea!</p><p>There are, of course, tons more modifications you can make to your ggplots that won't necessarily be covered here, but are a quick Google search away. For instance, here's what the final version of this plot looks like, following some more micro-modifications:</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image confluence-thumbnail" draggable="false" height="250" src="attachments/28016759/28016758.png" data-image-src="attachments/28016759/28016758.png" data-unresolved-comment-count="0" data-linked-resource-id="28016758" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="context_genplot_large_colour.png" data-base-url="https://wiki.utm.utoronto.ca" data-linked-resource-content-type="image/png" data-linked-resource-container-id="28016759" data-linked-resource-container-version="1" alt=""></span></p><pre><code>ggplot(d, aes(x = correlate, y = rho, fill = correlate)) + 
+    geom_bar(stat = 'identity', color = 'black') + 
+    xlab('') + ylab(expression(paste('mean ', rho, 'LD (1/bp)'))) +
+    geom_errorbar(aes(x = correlate, ymin = conf.low, ymax = conf.high), width = 0.2, color = 'black') +
+    scale_x_discrete(labels = c('is_genic' = 'genic', 'utr3' = &quot;3' UTR&quot;, 'utr5' = &quot;5' UTR&quot;),
+                     limits = c('intergenic', 'upstream', 'utr5', 'CDS', 'intronic', 'utr3', 'downstream', 'both')) +
+    scale_fill_manual(values = cols) +
+    theme(plot.title = element_text(family = &quot;Helvetica&quot;, hjust = 0.5)) +
+    theme(axis.title.y = element_text(family = &quot;Helvetica&quot;, size = 16),
+          axis.title.x = element_text(family = 'Helvetica', size = 16),
+          axis.ticks.x = element_blank()) +
+    theme(axis.text.x = element_text(family = &quot;Helvetica&quot;, size = 14, color = 'black', angle = 45, hjust = 1)) +
+    theme(axis.text.y = element_text(family = &quot;Helvetica&quot;, size = 16, color = 'black'),
+          panel.grid.major = element_blank(), panel.grid.minor = element_blank(),
+          axis.line = element_line(colour = 'black', linetype = 'solid'),
+          panel.background = element_blank()) +
+    geom_hline(aes(yintercept = 0.00443298965947912), linetype = 'dashed') + # genomewide mean
+    scale_y_continuous(expand = c(0, 0), limits = c(0, 0.0063), breaks = seq(0.000, 0.006, 0.001)) +
+    guides(fill = FALSE)</code></pre><p><br/></p>
+                    </div>
+
+                                                            <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/28016759/28016749.png">Screen Shot 2018-07-04 at 5.23.14 PM.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/28016759/28016750.png">Screen Shot 2018-07-04 at 5.29.30 PM.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/28016759/28016751.png">Screen Shot 2018-07-04 at 5.31.42 PM.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/28016759/28016752.png">Screen Shot 2018-07-04 at 5.45.16 PM.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/28016759/28016753.png">Screen Shot 2018-07-04 at 5.54.54 PM.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/28016759/28016754.png">Screen Shot 2018-07-04 at 5.55.37 PM.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/28016759/28016755.png">Screen Shot 2018-07-04 at 6.00.09 PM.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/28016759/28016756.png">Screen Shot 2018-07-04 at 6.00.41 PM.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/28016759/28016757.png">Screen Shot 2018-07-04 at 6.01.19 PM.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/28016759/28016758.png">context_genplot_large_colour.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                 
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on May 22, 2024 11:44</p>
+                    <div id="footer-logo"><a href="https://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>
