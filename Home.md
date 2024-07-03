@@ -4,7 +4,7 @@ The Ness Lab Wiki
 
   - [Chlamydomonas information and
     protocols](https://github.com/rwness/LabWiki/wiki/Chlamydomonas-information-and-protocols_11436157.md)
-    - [Bold's carbenicillin plates](https://github.com/rwness/LabWiki/wiki/41877868.md)
+    - [Bold's carbenicillin plates](41877868.md)
 
     <!-- -->
 
