@@ -1,5 +1,5 @@
 Chlamy Tips
-  - YoLaTengo
+  - YoLaTengo.   
 Coding Tips.  
 HpcnodeLife.  
 Other Awesome Pages.   
