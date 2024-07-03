@@ -8,7 +8,7 @@ The Ness Lab Wiki
 
     <!-- -->
 
-    - [Bold's minimal medium recipe](https://github.com/rwness/LabWiki/wiki/11436200.md)
+    - [Bold's minimal medium recipe](11436200.md)
 
     <!-- -->
 
