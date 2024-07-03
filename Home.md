@@ -13,7 +13,7 @@ The Ness Lab Wiki
     <!-- -->
 
     - [Chlamydomonas Phenol-Chloroform DNA
-      extraction](https://github.com/rwness/LabWiki/wiki/Chlamydomonas-Phenol-Chloroform-DNA-extraction_13697076.md)
+      extraction](https://github.com/LabWiki/wiki/Chlamydomonas-Phenol-Chloroform-DNA-extraction_13697076.md)
 
     <!-- -->
 
