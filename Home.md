@@ -3,245 +3,245 @@ The Ness Lab Wiki
 ---
 
   - [Chlamydomonas information and
-    protocols](Chlamydomonas-information-and-protocols_11436157.html)
-    - [Bold's carbenicillin plates](41877868.html)
+    protocols](https://github.com/rwness/LabWiki/wiki/Chlamydomonas-information-and-protocols_11436157.md)
+    - [Bold's carbenicillin plates](https://github.com/rwness/LabWiki/wiki/41877868.md)
 
     <!-- -->
 
-    - [Bold's minimal medium recipe](11436200.html)
+    - [Bold's minimal medium recipe](https://github.com/rwness/LabWiki/wiki/11436200.md)
 
     <!-- -->
 
     - [Chlamydomonas Phenol-Chloroform DNA
-      extraction](Chlamydomonas-Phenol-Chloroform-DNA-extraction_13697076.html)
+      extraction](https://github.com/rwness/LabWiki/wiki/Chlamydomonas-Phenol-Chloroform-DNA-extraction_13697076.md)
 
     <!-- -->
 
     - [Chlamydomonas RNA extraction with
-      Tri-Reagent](Chlamydomonas-RNA-extraction-with-Tri-Reagent_15894433.html)
+      Tri-Reagent](https://github.com/rwness/LabWiki/wiki/Chlamydomonas-RNA-extraction-with-Tri-Reagent_15894433.md)
 
     <!-- -->
 
-    - [DNA Extraction: Chelex Method](24773013.html)
+    - [DNA Extraction: Chelex Method](https://github.com/rwness/LabWiki/wiki/24773013.md)
 
     <!-- -->
 
     - [DNA Extraction using Promega DNA
-      Kit](DNA-Extraction-using-Promega-DNA-Kit_28017905.html)
+      Kit](https://github.com/rwness/LabWiki/wiki/DNA-Extraction-using-Promega-DNA-Kit_28017905.md)
 
     <!-- -->
 
     - [Easy single colony isolation of vegetative
-      cells](Easy-single-colony-isolation-of-vegetative-cells_28018326.html)
+      cells](https://github.com/rwness/LabWiki/wiki/Easy-single-colony-isolation-of-vegetative-cells_28018326.md)
 
     <!-- -->
 
-    - [Freezing/Thawing protocol](15894426.html)
+    - [Freezing/Thawing protocol](https://github.com/rwness/LabWiki/wiki/15894426.md)
 
     <!-- -->
 
-    - [Gel electrophoresis](Gel-electrophoresis_50758709.html)
+    - [Gel electrophoresis](https://github.com/rwness/LabWiki/wiki/Gel-electrophoresis_50758709.md)
 
     <!-- -->
 
     - [How to grow Chlamy quickly in
-      TAP](How-to-grow-Chlamy-quickly-in-TAP_41877614.html)
+      TAP](https://github.com/rwness/LabWiki/wiki/How-to-grow-Chlamy-quickly-in-TAP_41877614.md)
 
     <!-- -->
 
     - [Multi-well plate
-      templates](Multi-well-plate-templates_41877621.html)
+      templates](https://github.com/rwness/LabWiki/wiki/Multi-well-plate-templates_41877621.md)
 
     <!-- -->
 
     - [Mutation Accumulation
-      Protocol](Mutation-Accumulation-Protocol_36765803.html)
+      Protocol](https://github.com/rwness/LabWiki/wiki/Mutation-Accumulation-Protocol_36765803.md)
 
     <!-- -->
 
-    - [Natural Isolates/Strains](11436159.html)
+    - [Natural Isolates/Strains](https://github.com/rwness/LabWiki/wiki/11436159.md)
 
     <!-- -->
 
     - [Neutral Lipid Methanol-Chloroform
-      Extraction](Neutral-Lipid-Methanol-Chloroform-Extraction_41878045.html)
+      Extraction](https://github.com/rwness/LabWiki/wiki/Neutral-Lipid-Methanol-Chloroform-Extraction_41878045.md)
 
     <!-- -->
 
     - [PCR with Broad-Range,​C.reinhardtii-​specific
-      Primers](28017399.html)
+      Primers](https://github.com/rwness/LabWiki/wiki/28017399.md)
 
     <!-- -->
 
     - [Protocol for the sexual cycle in C.
-      reinhardtii](Protocol-for-the-sexual-cycle-in-C.-reinhardtii_11436202.html)
+      reinhardtii](https://github.com/rwness/LabWiki/wiki/Protocol-for-the-sexual-cycle-in-C.-reinhardtii_11436202.md)
       - [Protocol to cyopreserve C.
-        reinarhdtii](Protocol-to-cyopreserve-C.-reinarhdtii_11436204.html)
+        reinarhdtii](https://github.com/rwness/LabWiki/wiki/Protocol-to-cyopreserve-C.-reinarhdtii_11436204.md)
 
     <!-- -->
 
     - [Quantify DNA concentration using
-      Qubit](Quantify-DNA-concentration-using-Qubit_24773641.html)
+      Qubit](https://github.com/rwness/LabWiki/wiki/Quantify-DNA-concentration-using-Qubit_24773641.md)
 
     <!-- -->
 
     - [RNA Extraction with Maxwell RSC Plant RNA Kit
-      (Promega)](50758473.html)
+      (Promega)](https://github.com/rwness/LabWiki/wiki/50758473.md)
 
     <!-- -->
 
-    - [Spin-free crosses](Spin-free-crosses_50758702.html)
+    - [Spin-free crosses](https://github.com/rwness/LabWiki/wiki/Spin-free-crosses_50758702.md)
 
     <!-- -->
 
     - [Standard Chlamydomonas reinhardtii
-      PCR](Standard-Chlamydomonas-reinhardtii-PCR_13697068.html)
+      PCR](https://github.com/rwness/LabWiki/wiki/Standard-Chlamydomonas-reinhardtii-PCR_13697068.md)
 
     <!-- -->
 
     - [Strains available in the lab (cryopreserved and/or on agar
-      slants)](11436210.html)
+      slants)](https://github.com/rwness/LabWiki/wiki/11436210.md)
       - [Ness Liquid Nitrogen
-        Dewar](Ness-Liquid-Nitrogen-Dewar_11436213.html)
+        Dewar](https://github.com/rwness/LabWiki/wiki/Ness-Liquid-Nitrogen-Dewar_11436213.md)
 
     <!-- -->
 
-    - [TAP(-N) Recipe](28017660.html)
+    - [TAP(-N) Recipe](https://github.com/rwness/LabWiki/wiki/28017660.md)
 
   <!-- -->
 
-  - [Coding tips and tutorials](Coding-tips-and-tutorials_11436186.html)
-    - [Bash Reference](Bash-Reference_12550194.html)
+  - [Coding tips and tutorials](https://github.com/rwness/LabWiki/wiki/Coding-tips-and-tutorials_11436186.md)
+    - [Bash Reference](https://github.com/rwness/LabWiki/wiki/Bash-Reference_12550194.md)
 
     <!-- -->
 
-    - [BIO362: Learn Python through bioinformatics](11436190.html)
+    - [BIO362: Learn Python through bioinformatics](https://github.com/rwness/LabWiki/wiki/11436190.md)
 
     <!-- -->
 
-    - [cyvcf2 tutorial](cyvcf2-tutorial_36765899.html)
+    - [cyvcf2 tutorial](https://github.com/rwness/LabWiki/wiki/cyvcf2-tutorial_36765899.md)
 
     <!-- -->
 
     - [Installing Python Packages on the Server Without Root
-      Access](Installing-Python-Packages-on-the-Server-Without-Root-Access_13697730.html)
+      Access](https://github.com/rwness/LabWiki/wiki/Installing-Python-Packages-on-the-Server-Without-Root-Access_13697730.md)
 
     <!-- -->
 
     - [Installing R Packages on the Server Without Root
-      Access](Installing-R-Packages-on-the-Server-Without-Root-Access_13697727.html)
+      Access](https://github.com/rwness/LabWiki/wiki/Installing-R-Packages-on-the-Server-Without-Root-Access_13697727.md)
 
     <!-- -->
 
-    - [Intro to Awk](Intro-to-Awk_83198701.html)
+    - [Intro to Awk](https://github.com/rwness/LabWiki/wiki/Intro-to-Awk_83198701.md)
 
     <!-- -->
 
-    - [Making figures: ggplot examples](28016741.html)
-      - [Bar plot](Bar-plot_28016759.html)
+    - [Making figures: ggplot examples](https://github.com/rwness/LabWiki/wiki/28016741.md)
+      - [Bar plot](https://github.com/rwness/LabWiki/wiki/Bar-plot_28016759.md)
 
       <!-- -->
 
-      - [Making an ideogram / karyogram](28017247.html)
+      - [Making an ideogram / karyogram](https://github.com/rwness/LabWiki/wiki/28017247.md)
 
       <!-- -->
 
       - [Theme used for ggplot
-        figures](Theme-used-for-ggplot-figures_28016764.html)
+        figures](https://github.com/rwness/LabWiki/wiki/Theme-used-for-ggplot-figures_28016764.md)
 
       <!-- -->
 
-      - [X-Y scatterplot](X-Y-scatterplot_28016743.html)
+      - [X-Y scatterplot](https://github.com/rwness/LabWiki/wiki/X-Y-scatterplot_28016743.md)
 
     <!-- -->
 
     - [Syncing GitHub repos on
-      hpcnode1](Syncing-GitHub-repos-on-hpcnode1_24773736.html)
+      hpcnode1](https://github.com/rwness/LabWiki/wiki/Syncing-GitHub-repos-on-hpcnode1_24773736.md)
 
     <!-- -->
 
-    - [Tips & Tricks for Efficient R Work](11436160.html)
+    - [Tips & Tricks for Efficient R Work](https://github.com/rwness/LabWiki/wiki/11436160.md)
 
     <!-- -->
 
     - [Useful .bash_profile
-      settings](Useful-.bash_profile-settings_11436107.html)
+      settings](https://github.com/rwness/LabWiki/wiki/Useful-.bash_profile-settings_11436107.md)
 
   <!-- -->
 
-  - [Compute Canada](Compute-Canada_113016912.html)
+  - [Compute Canada](https://github.com/rwness/LabWiki/wiki/Compute-Canada_113016912.md)
 
   <!-- -->
 
-  - [File lists](File-lists_41877620.html)
+  - [File lists](https://github.com/rwness/LabWiki/wiki/File-lists_41877620.md)
 
   <!-- -->
 
-  - [How-to articles](How-to-articles_24773012.html)
-    - [Nile Red Staining](Nile-Red-Staining_28017347.html)
+  - [How-to articles](https://github.com/rwness/LabWiki/wiki/How-to-articles_24773012.md)
+    - [Nile Red Staining](https://github.com/rwness/LabWiki/wiki/Nile-Red-Staining_28017347.md)
 
   <!-- -->
 
-  - [HPCnode 1 Documentation](HPCnode-1-Documentation_11436057.html)
-    - [Basic Project Structure](Basic-Project-Structure_50759300.html)
+  - [HPCnode 1 Documentation](https://github.com/rwness/LabWiki/wiki/HPCnode-1-Documentation_11436057.md)
+    - [Basic Project Structure](https://github.com/rwness/LabWiki/wiki/Basic-Project-Structure_50759300.md)
 
     <!-- -->
 
-    - [Connecting to the server](Connecting-to-the-server_11436068.html)
+    - [Connecting to the server](https://github.com/rwness/LabWiki/wiki/Connecting-to-the-server_11436068.md)
 
     <!-- -->
 
     - [Connecting to the Server Using
-      Windows](Connecting-to-the-Server-Using-Windows_11436087.html)
+      Windows](https://github.com/rwness/LabWiki/wiki/Connecting-to-the-Server-Using-Windows_11436087.md)
 
     <!-- -->
 
     - [File Structure of
-      HPCnode1](File-Structure-of-HPCnode1_11436055.html)
+      HPCnode1](https://github.com/rwness/LabWiki/wiki/File-Structure-of-HPCnode1_11436055.md)
 
     <!-- -->
 
     - [Getting started with Conda on
-      HPCnode1](Getting-started-with-Conda-on-HPCnode1_50758860.html)
+      HPCnode1](https://github.com/rwness/LabWiki/wiki/Getting-started-with-Conda-on-HPCnode1_50758860.md)
 
     <!-- -->
 
-    - [Getting the VPN](Getting-the-VPN_83198824.html)
+    - [Getting the VPN](https://github.com/rwness/LabWiki/wiki/Getting-the-VPN_83198824.md)
 
     <!-- -->
 
-    - [Important Files](Important-Files_11436064.html)
+    - [Important Files](https://github.com/rwness/LabWiki/wiki/Important-Files_11436064.md)
 
     <!-- -->
 
     - [Running Jupyter Notebooks on the
-      server](Running-Jupyter-Notebooks-on-the-server_11436072.html)
+      server](https://github.com/rwness/LabWiki/wiki/Running-Jupyter-Notebooks-on-the-server_11436072.md)
 
   <!-- -->
 
-  - [Lab supplies and ordering](Lab-supplies-and-ordering_13697784.html)
-    - [Ordering supplies](Ordering-supplies_24773726.html)
+  - [Lab supplies and ordering](https://github.com/rwness/LabWiki/wiki/Lab-supplies-and-ordering_13697784.md)
+    - [Ordering supplies](https://github.com/rwness/LabWiki/wiki/Ordering-supplies_24773726.md)
 
   <!-- -->
 
-  - [Projects](Projects_15892485.html)
-    - [MA Expression](MA-Expression_50759265.html)
+  - [Projects](https://github.com/rwness/LabWiki/wiki/Projects_15892485.md)
+    - [MA Expression](https://github.com/rwness/LabWiki/wiki/MA-Expression_50759265.md)
 
     <!-- -->
 
     - [The effect of salt-stress on MA and
-      adaptation](The-effect-of-salt-stress-on-MA-and-adaptation_50759251.html)
+      adaptation](https://github.com/rwness/LabWiki/wiki/The-effect-of-salt-stress-on-MA-and-adaptation_50759251.md)
 
     <!-- -->
 
-    - [Wild Chlamy](Wild-Chlamy_50759274.html)
+    - [Wild Chlamy](https://github.com/rwness/LabWiki/wiki/Wild-Chlamy_50759274.md)
 
   <!-- -->
 
   - [Teaching and Research
-    Students](Teaching-and-Research-Students_13697128.html)
-    - [BIO481 marking scheme](BIO481-marking-scheme_28017453.html)
+    Students](https://github.com/rwness/LabWiki/wiki/Teaching-and-Research-Students_13697128.md)
+    - [BIO481 marking scheme](https://github.com/rwness/LabWiki/wiki/BIO481-marking-scheme_28017453.md)
 
     <!-- -->
 
-    - [ROP Marking Scheme](ROP-Marking-Scheme_13697130.html)
+    - [ROP Marking Scheme](https://github.com/rwness/LabWiki/wiki/ROP-Marking-Scheme_13697130.md)
