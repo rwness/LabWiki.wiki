@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>TheNessLab : Running Jupyter Notebooks on the server</title>
+        <link rel="stylesheet" href="styles/site.css" type="text/css" />
+        <META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+
+    <body class="theme-default aui-theme-default">
+        <div id="page">
+            <div id="main" class="aui-page-panel">
+                <div id="main-header">
+                    <div id="breadcrumb-section">
+                        <ol id="breadcrumbs">
+                            <li class="first">
+                                <span><a href="index.html">TheNessLab</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="The-Ness-Lab-Wiki_11436042.html">The Ness Lab Wiki</a></span>
+                            </li>
+                                                    <li>
+                                <span><a href="HPCnode-1-Documentation_11436057.html">HPCnode 1 Documentation</a></span>
+                            </li>
+                                                </ol>
+                    </div>
+                    <h1 id="title-heading" class="pagetitle">
+                                                <span id="title-text">
+                            TheNessLab : Running Jupyter Notebooks on the server
+                        </span>
+                    </h1>
+                </div>
+
+                <div id="content" class="view">
+                    <div class="page-metadata">
+                        
+        
+    
+    
+        
+    
+        
+        
+            Created by <span class='author'> Robert Ness</span>, last modified by <span class='editor'> Yetasha Harry-Paul</span> on Dec 01, 2020
+                        </div>
+                    <div id="main-content" class="wiki-content group">
+                    <p>If you want to use Jupyter Notebooks to develop R or Python code or in exploring your data it is best to create and run the notebooks on <code>HPCNODE1</code> and tap into that notebook from your local computer. To tap into notebooks running on HPCNODE1 is a little convoluted, but basically follows these steps</p><ol><li>Connect to HPCNODE1 and start a jupyter notebook session</li><li>On your local computer tap into the notebook session running on HPCNODE1</li><li>Open a browser window on your computer to use jupyter notebook</li></ol><h2 id="RunningJupyterNotebooksontheserver-1.ConnecttoHPCNODE1andstartajupyternotebooksession">1. Connect to HPCNODE1 and start a jupyter notebook session</h2><hr/><p>You connect to the server as usual using ssh Once connected you can start a jupyter session by adding a couple of extra options</p><pre><code>jupyter-notebook --no-browser --notebook-dir=&quot;/&quot;</code></pre><p>The first option <code>--no-browser</code> tells jupyter not to send the output to the browser on HPCNODE1 - which makes sense, because HPCNODE1 doesn't have a monitor or keyboard, let alone a browser! The second option <code>--notebook-dir=&quot;/&quot;</code> tells jupyter to have your jupyter dashboard open in the root of the computer. It allows you to move around the entire file structure of HPCNODE1 and to create notebooks in your projects or your home folders.</p><p>When you run this command jupyter will start a server and spew a lot of stuff onto the screen. There is one important piece of information you need to record. In the below picture I have circled the <strong>port</strong> that jupyter is sending all its information to. Normally that information just goes straight to the browser, but in this case we told it not to send its information to the browser, so its got to go somewhere!</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" draggable="false" height="400" src="attachments/11436072/11436070.png" data-image-src="attachments/11436072/11436070.png" data-unresolved-comment-count="0" data-linked-resource-id="11436070" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="finding your port.png" data-base-url="https://wiki.utm.utoronto.ca" data-linked-resource-content-type="image/png" data-linked-resource-container-id="11436072" data-linked-resource-container-version="8" alt=""></span></p><p><br/></p><p>In this example the port is 8818. You will need that for the next step...</p><p><strong>TIP</strong> if you run your jupyter server in your tmux session then it won't be turned off every time you disconnect from the server. I highly recommend you make a new pane in your tmux session and start a jupyter server and just tap into that same server every time you want to work on a notebook on HPCNODE1</p><h2 id="RunningJupyterNotebooksontheserver-2.OnyourlocalcomputertapintothenotebooksessionrunningonHPCNODE1">2. On your local computer tap into the notebook session running on HPCNODE1</h2><hr/><p>The next step is to attach your computer to the HPCNODE1 and tap into that port (e.g. 8818) where all the information from jupyter is being sent.</p><p>To do this open a new terminal on your computer and type the following command:</p><pre><code>ssh -N -f -L localhost:8818:localhost:8818 utorid@hpcnode1.utm.utoronto.ca</code></pre><p>In this case you would replace 8818 with whatever port number you recorded above. You would also obviously replace your utorid. If sucessful this command will prompt you for your password and that's it. You should leave that terminal window open to keep the connection of your computer to HPCNODE 1 active.</p><h2 id="RunningJupyterNotebooksontheserver-3.Openabrowserwindowonyourcomputertousejupyternotebook">3. Open a browser window on your computer to use jupyter notebook</h2><hr/><p>Now you simply open a browser (chrome, safari, etc) and type in the following URL:</p><p><code><span class="nolink">http://localhost:8818</span></code></p><p>It should open the Jupyter dashboard at the root of HPCNODE1's file structure:</p><p><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" draggable="false" height="400" src="attachments/11436072/11436071.png" data-image-src="attachments/11436072/11436071.png" data-unresolved-comment-count="0" data-linked-resource-id="11436071" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="jupyterdashboard.png" data-base-url="https://wiki.utm.utoronto.ca" data-linked-resource-content-type="image/png" data-linked-resource-container-id="11436072" data-linked-resource-container-version="8" alt=""></span></p><p><br/></p><h2 id="RunningJupyterNotebooksontheserver-Commonerrors">Common errors</h2><hr/><ul><li><p>If your connection to HPCNODE1 is broken you will lose the connection to jupyter. If you were smart enough to run jupyter in a tmux session you can simply redo step's 2 and 3 and carry on working. If you didn't use tmux you have to do all the steps over again.</p></li><li><p>In step 2 your are connecting to HPCNODE1 from your computer. You don't first ssh into HPCNODE1 and then connect to HPCNODE1 from within itself</p></li></ul><p><span style="letter-spacing: 0.0px;">Note: if after a long time out you are asked for your jupyter token again, ssh as usual and type:</span></p><pre>jupyter notebook list</pre><p>This will provide you with a list of currently running servers and their tokens:</p><p><span><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img class="confluence-embedded-image" draggable="false" height="71" src="attachments/11436072/50758501.png" data-image-src="attachments/11436072/50758501.png" data-unresolved-comment-count="0" data-linked-resource-id="50758501" data-linked-resource-version="1" data-linked-resource-type="attachment" data-linked-resource-default-alias="Screen Shot 2020-12-01 at 9.28.08 PM.png" data-base-url="https://wiki.utm.utoronto.ca" data-linked-resource-content-type="image/png" data-linked-resource-container-id="11436072" data-linked-resource-container-version="8" alt=""></span></span></p><p><br/></p><h2 id="RunningJupyterNotebooksontheserver-Alternate">Alternate</h2><p>If you want to run jupyter LAB you can use this command as an alternative</p><pre>jupyter-lab --no-browser --notebook-dir=&quot;/&quot;</pre><h2 id="RunningJupyterNotebooksontheserver-PortSelection"><br/>Port Selection</h2><p>If you want to use a specific port you can add --port as an option:</p><pre>jupyter-lab --no-browser --notebook-dir=&quot;/&quot; --port 8890</pre><p class="p1"><br/></p><p class="p1"><br/></p>
+                    </div>
+
+                                                            <div class="pageSection group">
+                        <div class="pageSectionHeader">
+                            <h2 id="attachments" class="pageSectionTitle">Attachments:</h2>
+                        </div>
+
+                        <div class="greybox" align="left">
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/11436072/11436070.png">finding your port.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/11436072/11436071.png">jupyterdashboard.png</a> (image/png)
+                                <br/>
+                                                            <img src="images/icons/bullet_blue.gif" height="8" width="8" alt=""/>
+                                <a href="attachments/11436072/50758501.png">Screen Shot 2020-12-01 at 9.28.08 PM.png</a> (image/png)
+                                <br/>
+                                                    </div>
+                    </div>
+                    
+                 
+                </div>             </div> 
+            <div id="footer" role="contentinfo">
+                <section class="footer-body">
+                    <p>Document generated by Confluence on May 22, 2024 11:44</p>
+                    <div id="footer-logo"><a href="https://www.atlassian.com/">Atlassian</a></div>
+                </section>
+            </div>
+        </div>     </body>
+</html>
