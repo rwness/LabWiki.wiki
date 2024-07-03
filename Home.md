@@ -8,12 +8,12 @@ The Ness Lab Wiki
 
     <!-- -->
 
-    - [Bold's minimal medium recipe](11436200.md)
+    - [Bold's minimal medium recipe](11436200)
 
     <!-- -->
 
     - [Chlamydomonas Phenol-Chloroform DNA
-      extraction](https://github.com/LabWiki/wiki/Chlamydomonas-Phenol-Chloroform-DNA-extraction_13697076.md)
+      extraction](Chlamydomonas-Phenol-Chloroform-DNA-extraction_13697076)
 
     <!-- -->
 
